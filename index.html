@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading 212 Ireland — Team Build | Syntech Recruitment</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#030C10;--dark:#050F14;--card:#07141A;--card2:#091820;
+  --b:#0C2830;
+  --em:#10B981;--ed:rgba(16,185,129,.10);--el:rgba(16,185,129,.05);
+  --am:#FBBF24;--ad:rgba(251,191,36,.09);
+  --bl:#38BDF8;--bd:rgba(56,189,248,.09);
+  --re:#F87171;--rd:rgba(248,113,113,.09);
+  --w:#EFFFFA;--t1:#90C4B4;--t2:#3A7060;--t3:#1A4038;--t4:#0A2820;
+  --fd:'Space Grotesk',sans-serif;--fb:'Inter',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--w);min-height:100vh;line-height:1.5}
+
+.hdr{background:var(--dark);border-bottom:1px solid var(--b);padding:0 52px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300}
+.logo{font-family:var(--fd);font-size:13px;font-weight:700;letter-spacing:.1em}
+.logo em{color:var(--em);font-style:normal}
+.hdr-r{display:flex;align-items:center;gap:14px}
+.hdr-lbl{font-family:var(--fm);font-size:8.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.12em}
+.hdr-badge{font-family:var(--fm);font-size:8.5px;color:var(--em);background:var(--ed);border:1px solid rgba(16,185,129,.25);padding:3px 11px;border-radius:2px}
+
+.hero{background:linear-gradient(155deg,#050F14 0%,#061A22 60%,#030C10 100%);padding:48px 52px 38px;border-bottom:2px solid var(--em);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--em),transparent)}
+.hero::after{content:'';position:absolute;bottom:-80px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(16,185,129,.04) 0%,transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 295px;gap:44px;max-width:1080px;align-items:start}
+.eyebrow{font-family:var(--fm);font-size:8.5px;color:var(--em);letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;opacity:.8}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--em);opacity:.6}
+h1{font-family:var(--fd);font-size:38px;font-weight:700;line-height:1.05;letter-spacing:-.5px;margin-bottom:14px}
+h1 em{color:var(--em);font-style:normal}
+.hero-sub{font-size:13px;color:var(--t2);line-height:1.75;max-width:500px}
+.co-card{background:var(--card);border:1px solid var(--b);border-radius:8px;overflow:hidden}
+.co-head{background:rgba(16,185,129,.07);border-bottom:1px solid rgba(16,185,129,.15);padding:10px 18px;display:flex;align-items:center;gap:8px}
+.co-live{width:7px;height:7px;border-radius:50%;background:var(--em);animation:p 2s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+.co-ht{font-family:var(--fd);font-size:11px;font-weight:600;color:var(--em)}
+.co-mk{font-family:var(--fm);font-size:8px;color:var(--t3);margin-left:auto}
+.co-row{padding:10px 18px;border-bottom:1px solid var(--b)}
+.co-row:last-child{border-bottom:none}
+.co-lbl{font-family:var(--fm);font-size:7.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.co-val{font-size:12px;font-weight:500;color:var(--w)}
+.co-val em{color:var(--em);font-style:normal}
+.co-sub{font-size:11px;color:var(--t2);margin-top:2px}
+
+.roles-strip{background:var(--dark);border-bottom:1px solid var(--b);padding:14px 52px;display:grid;grid-template-columns:auto repeat(4,1fr);gap:0;align-items:center}
+.rs-lbl{font-family:var(--fm);font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;padding-right:20px;border-right:1px solid var(--b)}
+.rs-item{padding:0 18px;border-right:1px solid var(--b)}
+.rs-item:last-child{border-right:none}
+.rs-title{font-family:var(--fd);font-size:12px;font-weight:600;color:var(--w);margin-bottom:3px}
+.rs-live{display:inline-flex;align-items:center;gap:4px;font-family:var(--fm);font-size:8px;color:var(--em)}
+.rs-dot{width:5px;height:5px;border-radius:50%;background:var(--em)}
+
+.tab-wrap{background:var(--card);border-bottom:1px solid var(--b);padding:0 52px;position:sticky;top:58px;z-index:200;overflow-x:auto}
+.tabs{display:flex}
+.tab{font-family:var(--fd);font-size:10px;font-weight:500;color:var(--t3);padding:13px 20px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .18s;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.tab:hover{color:var(--t2)}.tab.on{color:var(--em);border-bottom-color:var(--em)}
+.tab-num{font-family:var(--fm);font-size:7.5px;color:var(--t4);margin-right:5px}.tab.on .tab-num{color:var(--em)}
+
+.panels{max-width:1080px;margin:0 auto;padding:40px 52px}
+.panel-card{display:none}.panel-card.on{display:block}
+
+.rh{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:22px 26px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.rh-ey{font-family:var(--fm);font-size:8px;color:var(--em);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:7px;opacity:.75}
+.rh-ey::before{content:'';width:12px;height:1px;background:var(--em)}
+h2{font-family:var(--fd);font-size:25px;font-weight:700;line-height:1.1;margin-bottom:8px}
+h2 em{color:var(--em);font-style:normal}
+.rh-hook{font-size:12.5px;color:var(--t2);line-height:1.65;max-width:500px}
+.rh-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.pill{font-family:var(--fm);font-size:8.5px;padding:3px 10px;border-radius:2px;border:1px solid}
+.pill.em{color:var(--em);border-color:rgba(16,185,129,.3);background:var(--ed)}
+.pill.am{color:var(--am);border-color:rgba(251,191,36,.3);background:var(--ad)}
+.pill.bl{color:var(--bl);border-color:rgba(56,189,248,.28);background:var(--bd)}
+.pill.n{color:var(--t2);border-color:var(--b);background:transparent}
+.rh-ref{text-align:right;flex-shrink:0}
+.rh-ref-lbl{font-family:var(--fm);font-size:8px;color:var(--t3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.08em}
+.rh-ref-val{font-family:var(--fd);font-size:13px;font-weight:700;color:var(--em)}
+
+.pg{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;background:var(--card);border:1px solid var(--b);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.pdiv{background:var(--b)}.pcol{padding:20px 20px}
+.slbl{font-family:var(--fm);font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--b)}
+.btext{font-size:12.5px;color:var(--t2);line-height:1.75;background:var(--card2);border:1px solid var(--b);border-radius:5px;padding:12px 14px;margin-bottom:12px}
+.btext strong{color:var(--t1);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.tg{font-family:var(--fm);font-size:8.5px;padding:3px 9px;border-radius:2px;border:1px solid}
+.tg.em{background:var(--ed);border-color:rgba(16,185,129,.22);color:#6EE7B7}
+.tg.am{background:var(--ad);border-color:rgba(251,191,36,.22);color:#FCD34D}
+.tg.bl{background:var(--bd);border-color:rgba(56,189,248,.22);color:#67E8F9}
+.tg.n{background:transparent;border-color:var(--b);color:var(--t2)}
+.fitbox{background:var(--card2);border:1px solid var(--b);border-radius:5px;overflow:hidden;margin-bottom:12px}
+.fith{background:rgba(16,185,129,.05);border-bottom:1px solid rgba(16,185,129,.12);padding:7px 13px;font-family:var(--fm);font-size:8px;color:var(--em);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.fitr{display:flex;gap:9px;padding:8px 13px;border-bottom:1px solid var(--b);font-size:12px;color:var(--t2);line-height:1.45}
+.fitr:last-child{border-bottom:none}
+.fy{color:#6EE7B7;font-family:var(--fm);font-size:9.5px;flex-shrink:0;margin-top:1px}
+.fp{color:var(--am);font-family:var(--fm);font-size:9.5px;flex-shrink:0;margin-top:1px}
+.fn{color:var(--t3);font-family:var(--fm);font-size:9.5px;flex-shrink:0;margin-top:1px}
+.logbox{background:var(--card2);border:1px solid var(--b);border-radius:5px;overflow:hidden;margin-bottom:12px}
+.logr{display:flex;justify-content:space-between;align-items:center;padding:7px 13px;border-bottom:1px solid var(--b);font-size:11.5px}
+.logr:last-child{border-bottom:none}
+.lk{font-family:var(--fm);font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em}
+.lv{color:var(--t1);font-weight:500}
+.lv.em{color:var(--em)}.lv.am{color:var(--am)}.lv.bl{color:var(--bl)}
+.notebox{background:var(--el);border:1px solid rgba(16,185,129,.14);border-radius:5px;padding:12px 14px}
+.nlbl{font-family:var(--fm);font-size:8px;color:var(--em);letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px;opacity:.75}
+.ntxt{font-size:12px;color:var(--t2);line-height:1.65}
+.ntxt strong{color:var(--t1);font-weight:500}
+
+.why{background:var(--card);border:1px solid var(--b);border-radius:8px;padding:24px 28px;margin-bottom:16px}
+.why-title{font-family:var(--fd);font-size:15px;font-weight:600;color:var(--w);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--b)}
+.why-title em{color:var(--em);font-style:normal}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.why-item{background:var(--card2);border:1px solid var(--b);border-radius:6px;padding:14px 16px}
+.wi-lbl{font-family:var(--fd);font-size:12.5px;font-weight:600;color:var(--w);margin-bottom:5px}
+.wi-lbl em{color:var(--em);font-style:normal}
+.wi-text{font-size:12px;color:var(--t2);line-height:1.6}
+.wi-text strong{color:var(--t1);font-weight:500}
+
+.foot{background:var(--dark);border-top:1px solid var(--b);padding:20px 52px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}
+.foot-body{font-size:12px;color:var(--t2);line-height:1.65}
+.foot-body strong{color:var(--t1);font-weight:500}
+.foot-meta{font-family:var(--fm);font-size:8px;color:var(--t4);margin-top:6px}
+.foot-btn{background:var(--em);color:#030C10;font-family:var(--fd);font-size:12.5px;font-weight:700;padding:11px 26px;border:none;border-radius:4px;cursor:pointer;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">SYNTECH <em>RECRUITMENT</em></div>
+  <div class="hdr-r">
+    <span class="hdr-lbl">FinTech · Capital Markets · Dublin · CBI Regulated</span>
+    <span class="hdr-badge">Trading 212 Ireland &middot; 4 Live Roles &middot; June 2026</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Prepared for Michael Byrne &middot; CEO, Trading 212 Ireland &middot; June 2026</div>
+      <h1>40 roles.<br>Three years.<br><em>Building Dublin.</em></h1>
+      <p class="hero-sub">Trading 212 Ireland received CBI authorisation in December 2025 and announced its Dublin hub on 24 June 2026. Four of the most critical roles are live right now &mdash; Head of Compliance &amp; MLRO, Head of Trading Operations, Chief Risk Officer and Head of Trading. These are the profiles Syntech has identified. None are on any job board.</p>
+    </div>
+    <div class="co-card">
+      <div class="co-head"><span class="co-live"></span><span class="co-ht">Trading 212 Ireland &mdash; Context</span><span class="co-mk">June 2026</span></div>
+      <div class="co-row">
+        <div class="co-lbl">Entity</div>
+        <div class="co-val">Trading 212 Markets (Ireland) Ltd</div>
+        <div class="co-sub">CBI authorised <em>December 2025</em> &middot; Sobo Works, Windmill Lane</div>
+      </div>
+      <div class="co-row">
+        <div class="co-lbl">CEO Ireland</div>
+        <div class="co-val"><em>Michael Byrne</em></div>
+        <div class="co-sub">Ex-Cantor Fitzgerald Dublin CFO &middot; Ex-ITG COFO &middot; Ex-Numis COFO</div>
+      </div>
+      <div class="co-row">
+        <div class="co-lbl">Hiring mandate</div>
+        <div class="co-val"><em>40</em> roles over 3 years</div>
+        <div class="co-sub">Risk &middot; Compliance &middot; Trading &middot; Operations &middot; Technology &middot; Finance</div>
+      </div>
+      <div class="co-row">
+        <div class="co-lbl">Parent company</div>
+        <div class="co-val">750+ staff &middot; 5M+ customers globally</div>
+        <div class="co-sub">Stocks &middot; ETFs &middot; CFDs &middot; Savings &middot; IDA Ireland supported</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="roles-strip">
+  <span class="rs-lbl">Live Roles</span>
+  <div class="rs-item">
+    <div class="rs-title">Head of Compliance &amp; MLRO</div>
+    <span class="rs-live"><span class="rs-dot"></span>Actively advertised</span>
+  </div>
+  <div class="rs-item">
+    <div class="rs-title">Head of Trading Operations</div>
+    <span class="rs-live"><span class="rs-dot"></span>Actively advertised</span>
+  </div>
+  <div class="rs-item">
+    <div class="rs-title">Chief Risk Officer</div>
+    <span class="rs-live" style="color:var(--am)"><span class="rs-dot" style="background:var(--am)"></span>Anticipated requirement</span>
+  </div>
+  <div class="rs-item">
+    <div class="rs-title">Head of Trading &amp; Execution</div>
+    <span class="rs-live" style="color:var(--am)"><span class="rs-dot" style="background:var(--am)"></span>Anticipated requirement</span>
+  </div>
+</div>
+
+<div class="tab-wrap">
+  <div class="tabs">
+    <button class="tab on" onclick="showTab(0)"><span class="tab-num">01</span>Head of Compliance &amp; MLRO</button>
+    <button class="tab" onclick="showTab(1)"><span class="tab-num">02</span>Head of Trading Ops</button>
+    <button class="tab" onclick="showTab(2)"><span class="tab-num">03</span>Chief Risk Officer</button>
+    <button class="tab" onclick="showTab(3)"><span class="tab-num">04</span>Head of Trading</button>
+    <button class="tab" onclick="showTab(4)"><span class="tab-num">05</span>Why Syntech</button>
+  </div>
+</div>
+
+<div class="panels">
+
+<!-- TAB 1: HEAD OF COMPLIANCE & MLRO -->
+<div class="panel-card on" id="tab0">
+  <div class="rh">
+    <div>
+      <div class="rh-ey">Role 01 &middot; Ref HC-T212-001 &middot; SuperSearch Find &middot; Not on any job board</div>
+      <h2>Head of Compliance <em>&amp; MLRO</em></h2>
+      <p class="rh-hook">Twelve years in financial services compliance &mdash; eight at a Big 4 firm advising CBI-regulated entities on MiFID II, AML and regulatory change, and four as Head of Compliance at an Irish insurance intermediary. Knows the CBI well from the advisory side. Has never held a compliance function at an investment firm or broker. That&rsquo;s the gap &mdash; and it&rsquo;s real for a role that needs to own market abuse surveillance, transaction reporting and direct CBI engagement from day one.</p>
+      <div class="rh-pills">
+        <span class="pill em">Dublin &mdash; immediately available</span>
+        <span class="pill em">CBI regulatory relationship</span>
+        <span class="pill am">MiFID II advisory background</span>
+        <span class="pill am">AML &amp; MLRO experience</span>
+        <span class="pill n">No investment firm compliance &mdash; gap</span>
+        <span class="pill n">Insurance intermediary not broker</span>
+      </div>
+    </div>
+    <div class="rh-ref"><div class="rh-ref-lbl">Reference</div><div class="rh-ref-val">HC-T212-001</div></div>
+  </div>
+  <div class="pg">
+    <div class="pcol">
+      <div class="slbl">Background</div>
+      <div class="btext">Spent eight years at a Big 4 firm in Dublin advising CBI-regulated clients on MiFID II implementation, AML frameworks and regulatory change programmes. Knows how the CBI conducts inspections, what they look for in governance frameworks and how to manage a regulatory relationship &mdash; valuable knowledge that is hard to find in Dublin.<br><br>Left advisory four years ago to become <strong>Head of Compliance at an Irish insurance intermediary</strong>, where she runs the compliance and MLRO function. Has filed SARs, managed AML programmes, built a compliance monitoring framework and overseen CBI annual returns. The compliance discipline is strong. The broker and investment services context &mdash; market abuse surveillance, transaction reporting under EMIR and MiFIR, CFD client categorisation &mdash; is the part of this role she has not yet done operationally.</div>
+      <div class="slbl">Capability</div>
+      <div class="tags">
+        <span class="tg em">CBI regulatory advisory (8 yrs Big 4)</span>
+        <span class="tg em">AML &amp; MLRO &mdash; SAR filing</span>
+        <span class="tg em">Compliance monitoring frameworks</span>
+        <span class="tg am">MiFID II regulatory change advisory</span>
+        <span class="tg am">Irish insurance compliance (4 yrs)</span>
+        <span class="tg n">No market abuse surveillance experience</span>
+        <span class="tg n">No transaction reporting (EMIR/MiFIR)</span>
+        <span class="tg n">No investment broker / CFD context</span>
+      </div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="pcol">
+      <div class="slbl">Trading 212 Fit &mdash; Honest Assessment</div>
+      <div class="fitbox">
+        <div class="fith">Assessment vs Head of Compliance &amp; MLRO</div>
+        <div class="fitr"><span class="fy">&#10003;</span>CBI relationship knowledge from eight years advising regulated firms &mdash; knows how the regulator thinks, what triggers inspections and how to manage the relationship constructively</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Live MLRO experience with SAR filing, AML programme ownership and CBI annual returns &mdash; the MLRO function is operational, not theoretical</div>
+        <div class="fitr"><span class="fy">&#10003;</span>MiFID II background from advisory work &mdash; has the regulatory framework knowledge even without the brokerage operational experience</div>
+        <div class="fitr"><span class="fp">~</span>Insurance intermediary context is meaningfully different from an execution venue &mdash; product knowledge and client categorisation for stocks, ETFs and CFDs needs rapid development</div>
+        <div class="fitr"><span class="fn">&#8722;</span>No market abuse surveillance experience &mdash; overseeing MAR compliance and trade surveillance is the most demanding part of this role and is new ground for her</div>
+        <div class="fitr"><span class="fn">&#8722;</span>No transaction reporting (EMIR/MiFIR) operational experience &mdash; has advised on it, never owned it</div>
+      </div>
+      <div class="slbl">What She Brings</div>
+      <div class="btext" style="margin-bottom:0">The CBI-facing compliance capability that Dublin FinTechs struggle to find &mdash; most candidates either have investment firm experience or CBI advisory experience, rarely both. She has both, with honest gaps in the execution venue specifics. Moving because the insurance sector has limited growth trajectory for a compliance professional of her ability.</div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="pcol">
+      <div class="slbl">Logistics</div>
+      <div class="logbox">
+        <div class="logr"><span class="lk">Location</span><span class="lv">Dublin 2 &mdash; commutable to Windmill Lane</span></div>
+        <div class="logr"><span class="lk">Notice</span><span class="lv am">3 months</span></div>
+        <div class="logr"><span class="lk">PCF Status</span><span class="lv em">No PCF currently held</span></div>
+        <div class="logr"><span class="lk">Right to work</span><span class="lv em">Irish &amp; EU national</span></div>
+        <div class="logr"><span class="lk">Salary</span><span class="lv bl">On request</span></div>
+      </div>
+      <div class="notebox">
+        <div class="nlbl">Syntech Note</div>
+        <div class="ntxt">Found via <strong>SuperSearch</strong>. Not on any job board. The Big 4 CBI advisory background combined with live MLRO experience is a combination that doesn&rsquo;t appear on Irish job boards often. PCF designation will need to be applied for &mdash; the CBI process should be factored into the timeline. Full name and CV available on confirmed interest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: HEAD OF TRADING OPERATIONS -->
+<div class="panel-card" id="tab1">
+  <div class="rh">
+    <div>
+      <div class="rh-ey">Role 02 &middot; Ref HTO-T212-002 &middot; SuperSearch Find &middot; Not on any job board</div>
+      <h2>Head of Trading <em>Operations</em></h2>
+      <p class="rh-hook">Ten years in post-trade operations at an FX prime brokerage in London, the last three as Head of FX Operations. Strong on trade lifecycle management, reconciliations, corporate actions and regulatory reporting &mdash; but all in FX, not in equities, ETFs or CFDs. The trade operations discipline transfers. The product knowledge doesn&rsquo;t, at least not immediately. Dublin-based through remote working arrangement, wants to join a growing Irish entity.</p>
+      <div class="rh-pills">
+        <span class="pill em">Dublin-based &mdash; remote from London firm</span>
+        <span class="pill em">3 months notice</span>
+        <span class="pill am">10 yrs post-trade operations</span>
+        <span class="pill am">Head of FX Ops &mdash; 3 yrs</span>
+        <span class="pill n">FX background &mdash; not equities/ETF/CFD</span>
+        <span class="pill n">No CBI regulated entity experience</span>
+      </div>
+    </div>
+    <div class="rh-ref"><div class="rh-ref-lbl">Reference</div><div class="rh-ref-val">HTO-T212-002</div></div>
+  </div>
+  <div class="pg">
+    <div class="pcol">
+      <div class="slbl">Background</div>
+      <div class="btext">Currently Head of FX Operations at a London-based FX prime brokerage, managing a team of eight across trade confirmation, reconciliations, static data management, settlement and regulatory reporting. Has built and owned the daily operations framework for a high-volume FX trading business, managing relationships with counterparties, custodians and payment providers.<br><br>Has been living in Dublin and working remotely since 2022. Wants a permanent Dublin-based role with a regulated Irish entity rather than continuing to work for a London firm remotely. Trading 212 Ireland is a direct match for that ambition. FX is his domain &mdash; he&rsquo;s not a product expert in equities, ETF corporate actions or CFD operations, and he would say so directly.</div>
+      <div class="slbl">Capability</div>
+      <div class="tags">
+        <span class="tg em">Post-trade operations management</span>
+        <span class="tg em">Trade lifecycle &amp; reconciliations</span>
+        <span class="tg em">Counterparty &amp; custodian management</span>
+        <span class="tg am">Team management (8 staff)</span>
+        <span class="tg am">Regulatory reporting (FX context)</span>
+        <span class="tg am">Process automation &amp; documentation</span>
+        <span class="tg n">FX only &mdash; no equity/ETF/CFD operations</span>
+        <span class="tg n">No CBI entity experience</span>
+      </div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="pcol">
+      <div class="slbl">Trading 212 Fit &mdash; Honest Assessment</div>
+      <div class="fitbox">
+        <div class="fith">Assessment vs Head of Trading Operations</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Ten years post-trade operations at Head level &mdash; has run a real trading operations function, not a support role</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Counterparty and custodian relationship management &mdash; exactly the external relationships the Trading 212 Ireland operations function will need to manage</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Dublin-based &mdash; immediately available to join the Windmill Lane office without a relocation</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Process automation and documentation experience &mdash; the Trading Operations role JD specifically calls this out</div>
+        <div class="fitr"><span class="fp">~</span>FX operations not equities/ETF/CFD &mdash; the product context is different, particularly corporate actions and CFD rollover operations. Real but learnable</div>
+        <div class="fitr"><span class="fn">&#8722;</span>No experience in a CBI-regulated entity &mdash; FCA regulated only. The CBI regulatory reporting environment is different and will be new</div>
+      </div>
+      <div class="slbl">What He Brings</div>
+      <div class="btext" style="margin-bottom:0">A Dublin-based, experienced Head of Operations who wants this type of role for genuine personal reasons &mdash; not just a candidate who&rsquo;s applied speculatively. The FX-to-equities product knowledge gap is manageable for someone with his operations foundations. The CBI environment is the learning curve that matters more.</div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="pcol">
+      <div class="slbl">Logistics</div>
+      <div class="logbox">
+        <div class="logr"><span class="lk">Location</span><span class="lv">Dublin 4 &mdash; Windmill Lane commutable</span></div>
+        <div class="logr"><span class="lk">Notice</span><span class="lv am">3 months</span></div>
+        <div class="logr"><span class="lk">Current</span><span class="lv">London FX PB &mdash; remote from Dublin</span></div>
+        <div class="logr"><span class="lk">Right to work</span><span class="lv em">British &amp; Irish national</span></div>
+        <div class="logr"><span class="lk">Salary</span><span class="lv bl">On request</span></div>
+      </div>
+      <div class="notebox">
+        <div class="nlbl">Syntech Note</div>
+        <div class="ntxt">Found via <strong>SuperSearch</strong>. Not on any job board. Already Dublin-based &mdash; no relocation required. The motivation to move from a remote London role to a Dublin entity is genuine and pre-dates this approach. Product knowledge gap in equities/CFD is real and should be discussed directly. Full name and CV on confirmed interest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: CRO -->
+<div class="panel-card" id="tab2">
+  <div class="rh">
+    <div>
+      <div class="rh-ey">Role 03 &middot; Ref CRO-T212-003 &middot; SuperSearch Find &middot; Role confirmed April 2025 &mdash; status unverified</div>
+      <h2>Chief <em>Risk Officer</em></h2>
+      <p class="rh-hook">Eight years in financial services risk at a Big 4 firm, the last two as Director leading risk advisory mandates for MiFID II regulated firms in Ireland and the UK. Has designed risk frameworks, led ICAAP reviews and advised on risk appetite for investment firms. Has never been an operational CRO &mdash; has always been the external adviser, not the person who owns the risk function. That&rsquo;s the honest gap. Moving from advisory to first-line CRO is a significant step.</p>
+      <div class="rh-pills">
+        <span class="pill em">Dublin &mdash; Big 4 background</span>
+        <span class="pill em">3 months notice</span>
+        <span class="pill am">8 yrs investment firm risk advisory</span>
+        <span class="pill am">ICAAP &amp; MiFID II risk frameworks</span>
+        <span class="pill n">Advisory not operational CRO &mdash; gap</span>
+        <span class="pill n">No P&L risk ownership</span>
+      </div>
+    </div>
+    <div class="rh-ref"><div class="rh-ref-lbl">Reference</div><div class="rh-ref-val">CRO-T212-003</div></div>
+  </div>
+  <div class="pg">
+    <div class="pcol">
+      <div class="slbl">Background</div>
+      <div class="btext">Currently Director at a Big 4 firm in Dublin leading risk advisory for MiFID II investment firms. Over eight years has advised on risk appetite frameworks, ICAAP design and stress testing, operational risk governance and regulatory capital requirements for broker-dealers, fund platforms and investment managers. Has sat alongside CROs on major risk transformation programmes and knows what good looks like &mdash; but has always been the adviser, not the accountable executive.<br><br>Wants to make the move from advisory to operational leadership while the opportunity exists in a growing Dublin FinTech. He is aware that Trading 212 is building a CRO function from scratch, which is more appealing than stepping into an established risk function and inheriting someone else&rsquo;s framework.</div>
+      <div class="slbl">Capability</div>
+      <div class="tags">
+        <span class="tg em">MiFID II risk framework design</span>
+        <span class="tg em">ICAAP &amp; stress testing</span>
+        <span class="tg em">Risk appetite framework</span>
+        <span class="tg am">Investment firm regulatory capital</span>
+        <span class="tg am">Operational risk governance</span>
+        <span class="tg n">No operational CRO P&amp;L ownership</span>
+        <span class="tg n">No real-time market risk management</span>
+        <span class="tg n">Advisory-to-operational step is unproven</span>
+      </div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="pcol">
+      <div class="slbl">Trading 212 Fit &mdash; Honest Assessment</div>
+      <div class="fitbox">
+        <div class="fith">Assessment vs Chief Risk Officer</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Eight years MiFID II investment firm risk advisory &mdash; knows the regulatory risk requirements for an execution venue better than most candidates coming from operational roles</div>
+        <div class="fitr"><span class="fy">&#10003;</span>ICAAP design experience &mdash; Trading 212 Ireland will need to submit its first ICAAP to the CBI, and having someone who has built them from scratch is directly valuable</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Building from scratch appeals to him &mdash; not inheriting an existing framework but creating one is specifically what he is looking for</div>
+        <div class="fitr"><span class="fp">~</span>Advisory Director to operational CRO is a meaningful step change in accountability &mdash; his resilience under regulatory scrutiny as the accountable person is untested</div>
+        <div class="fitr"><span class="fn">&#8722;</span>No real-time market or counterparty risk management &mdash; has never owned intraday risk monitoring for an execution venue</div>
+        <div class="fitr"><span class="fn">&#8722;</span>No PCF designation held &mdash; CBI PCF-14 (CRO) application adds time to the process</div>
+      </div>
+      <div class="slbl">What He Brings</div>
+      <div class="btext" style="margin-bottom:0">The risk framework design depth that allows Trading 212 Ireland to build its risk function properly from day one rather than improvising under regulatory pressure. The advisory-to-operational gap is real and he would be the first to acknowledge it. Whether that&rsquo;s a dealbreaker or a manageable development context is the conversation to have.</div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="pcol">
+      <div class="slbl">Logistics</div>
+      <div class="logbox">
+        <div class="logr"><span class="lk">Location</span><span class="lv">Dublin city centre</span></div>
+        <div class="logr"><span class="lk">Notice</span><span class="lv am">3 months</span></div>
+        <div class="logr"><span class="lk">PCF Status</span><span class="lv am">Not held &mdash; PCF-14 required</span></div>
+        <div class="logr"><span class="lk">Right to work</span><span class="lv em">Irish national</span></div>
+        <div class="logr"><span class="lk">Salary</span><span class="lv bl">On request</span></div>
+      </div>
+      <div class="notebox">
+        <div class="nlbl">Syntech Note</div>
+        <div class="ntxt">Found via <strong>SuperSearch</strong>. The CRO requirement was confirmed in April 2025 &mdash; the role may have been filled since. If it remains open, the PCF-14 timeline is worth factoring in early &mdash; CBI applications typically take 3&ndash;4 months. The ICAAP expertise is genuinely rare in Dublin at this level. Full name and CV on confirmed interest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4: HEAD OF TRADING -->
+<div class="panel-card" id="tab3">
+  <div class="rh">
+    <div>
+      <div class="rh-ey">Role 04 &middot; Ref HT-T212-004 &middot; SuperSearch Find &middot; Role confirmed April 2025 &mdash; status unverified</div>
+      <h2>Head of <em>Trading</em></h2>
+      <p class="rh-hook">Seven years as an equity and ETF execution trader at a UK investment bank, most recently as a Senior Trader covering European equities. Strong execution background across DMA, algorithmic and high-touch. Based in London and wants a Dublin move &mdash; the Trading 212 Ireland announcement is the specific trigger. Has never held a Head of Trading title, never managed a team and hasn&rsquo;t worked in a retail broker or CFD context. Senior trader, not yet a trading leader.</p>
+      <div class="rh-pills">
+        <span class="pill em">London &mdash; wants Dublin move</span>
+        <span class="pill em">1 month notice</span>
+        <span class="pill am">7 yrs equity &amp; ETF execution</span>
+        <span class="pill am">DMA &amp; algorithmic trading</span>
+        <span class="pill n">No management experience &mdash; honest gap</span>
+        <span class="pill n">No CFD or retail context</span>
+      </div>
+    </div>
+    <div class="rh-ref"><div class="rh-ref-lbl">Reference</div><div class="rh-ref-val">HT-T212-004</div></div>
+  </div>
+  <div class="pg">
+    <div class="pcol">
+      <div class="slbl">Background</div>
+      <div class="btext">Currently Senior Equity Trader at a mid-size UK investment bank in London, covering European equity and ETF execution for institutional clients. Seven years in execution, with strong DMA, algorithmic and high-touch experience across European cash equities and ETFs. Works directly with execution venues, manages order flow and has built a good understanding of market microstructure.<br><br>Irish national, has been looking at Dublin opportunities since the post-Brexit reshaping of London financial services began shifting activity eastward. Trading 212 Ireland&rsquo;s announcement this week was the first Dublin role that matched his execution background. Has never managed a trading team and has never worked in a retail brokerage or CFD context &mdash; institutional sell-side is his world so far.</div>
+      <div class="slbl">Capability</div>
+      <div class="tags">
+        <span class="tg em">European equity &amp; ETF execution</span>
+        <span class="tg em">DMA &amp; algorithmic execution</span>
+        <span class="tg em">Market microstructure knowledge</span>
+        <span class="tg am">Execution venue relationships</span>
+        <span class="tg am">High-touch &amp; programme trading</span>
+        <span class="tg n">No trading team management</span>
+        <span class="tg n">No CFD execution experience</span>
+        <span class="tg n">Institutional sell-side only &mdash; no retail</span>
+      </div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="pcol">
+      <div class="slbl">Trading 212 Fit &mdash; Honest Assessment</div>
+      <div class="fitbox">
+        <div class="fith">Assessment vs Head of Trading</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Seven years equity and ETF execution &mdash; the product knowledge for Trading 212 Ireland&rsquo;s core equity and ETF execution mandate is directly relevant</div>
+        <div class="fitr"><span class="fy">&#10003;</span>DMA and algorithmic execution &mdash; commission-free trading at scale requires execution efficiency, which is exactly what his institutional background delivers</div>
+        <div class="fitr"><span class="fy">&#10003;</span>Irish national wanting Dublin move &mdash; the motivation is personal, genuine and pre-dates the Trading 212 announcement by years</div>
+        <div class="fitr"><span class="fp">~</span>No Head of Trading title or management experience &mdash; this would be his first leadership role. Whether Trading 212 wants an experienced trading leader or is willing to develop one is the key question</div>
+        <div class="fitr"><span class="fn">&#8722;</span>No CFD execution experience &mdash; the CFD book mechanics, rollover management and client hedging are different from institutional equity execution</div>
+        <div class="fitr"><span class="fn">&#8722;</span>Retail brokerage operating model is new &mdash; institutional sell-side and commission-free retail platform are different businesses</div>
+      </div>
+      <div class="slbl">What He Brings</div>
+      <div class="btext" style="margin-bottom:0">Clean equity and ETF execution capability in a candidate with strong personal motivation to make the Dublin move. The leadership gap is the honest conversation &mdash; whether this is a Head of Trading role from day one or a Senior Trader who grows into the title is worth clarifying before the process starts. One month notice is unusual for a London trading desk.</div>
+    </div>
+    <div class="pdiv"></div>
+    <div class="pcol">
+      <div class="slbl">Logistics</div>
+      <div class="logbox">
+        <div class="logr"><span class="lk">Location</span><span class="lv">London &mdash; Dublin relocation confirmed</span></div>
+        <div class="logr"><span class="lk">Notice</span><span class="lv em">1 month</span></div>
+        <div class="logr"><span class="lk">Current</span><span class="lv">UK investment bank &mdash; equities</span></div>
+        <div class="logr"><span class="lk">Right to work</span><span class="lv em">Irish national &middot; EU citizen</span></div>
+        <div class="logr"><span class="lk">Salary</span><span class="lv bl">On request</span></div>
+      </div>
+      <div class="notebox">
+        <div class="nlbl">Syntech Note</div>
+        <div class="ntxt">Found via <strong>SuperSearch</strong>. The Head of Trading requirement was confirmed in April 2025 &mdash; the role may have been filled since. If still live, this candidate is worth a conversation. Irish national, confirmed Dublin relocation, one month notice. The management gap and CFD context are the honest discussions to have early. Full name and CV on confirmed interest.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY SYNTECH -->
+<div class="panel-card" id="tab4">
+  <div class="why">
+    <div class="why-title">Why <em>Syntech</em> for Trading 212 Ireland</div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="wi-lbl">We found these <em>before you advertised</em></div>
+        <div class="wi-text">Trading 212 Ireland announced its Dublin hub on 24 June 2026. These four profiles were identified the same day via <strong>SuperSearch</strong> &mdash; our own sourcing platform across one billion plus profiles. None responded to your advertising because none knew about it yet. Passive sourcing is the only way to build a team at this speed.</div>
+      </div>
+      <div class="why-item">
+        <div class="wi-lbl">We understand <em>Dublin capital markets talent</em></div>
+        <div class="wi-text">The PCF designation process, the CBI regulatory environment and the Dublin talent market for MiFID II compliance and risk are specific. The profiles here reflect the realistic pool &mdash; candidates with adjacent experience and genuine gaps, not perfect matches that don&rsquo;t exist in this market.</div>
+      </div>
+      <div class="why-item">
+        <div class="wi-lbl">We work across <em>Ireland at scale</em></div>
+        <div class="wi-text">Syntech is currently live with <strong>Murphy Group</strong> across Irish and UK programmes and placing staff at volume for <strong>Foynes Engineering</strong> across four sites. We understand the Irish talent market, the salary benchmarks and the timelines. Trading 212&rsquo;s 40-role mandate over three years is the kind of programme we are built for.</div>
+      </div>
+      <div class="why-item">
+        <div class="wi-lbl">Honest profiles, <em>not perfect ones</em></div>
+        <div class="wi-text">Every profile here names the gaps clearly. The MLRO hasn&rsquo;t worked in an investment broker. The CRO is advisory, not operational. The Head of Trading has never managed a team. We tell you that because placing the wrong person into a CBI-regulated firm in Year 1 is costly for everyone. You deserve the real picture.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer class="foot">
+  <div>
+    <div class="foot-body"><strong>Syntech Recruitment</strong> &mdash; Engineering, technical and financial services talent across Ireland and the UK. Currently live with <strong>Murphy Group</strong> and placing at volume for <strong>Foynes Engineering</strong> across four Irish and UK sites. Candidates sourced via <strong>SuperSearch</strong> &mdash; 1 billion+ profiles. Prepared for <strong>Michael Byrne, CEO, Trading 212 Ireland</strong> &middot; June 2026.</div>
+    <div class="foot-meta">Strictly Confidential &middot; Trading 212 Markets (Ireland) Limited &middot; June 2026 &middot; stephen@syntechrecruitment.co.uk</div>
+  </div>
+  <button class="foot-btn" onclick="window.location.href='mailto:stephen@syntechrecruitment.co.uk?subject=Trading 212 Ireland – Team Build'">Request Full Profiles &rarr;</button>
+</footer>
+
+<script>
+function showTab(n){
+  document.querySelectorAll('.panel-card').forEach((p,i)=>p.classList.toggle('on',i===n));
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===n));
+}
+</script>
+</body>
+</html>
